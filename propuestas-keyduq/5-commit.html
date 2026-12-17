@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keyvin Duque · @keyduq</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;800&family=Fira+Code:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#07090f; --ink:#eef2ff; --muted:#8b93a7; --a:#34d399; --b:#22d3ee; --c:#a78bfa; }
+  * { box-sizing:border-box; margin:0; }
+  body { font-family:Outfit,system-ui,sans-serif; background:var(--bg); color:var(--ink); min-height:100vh; overflow-x:hidden; }
+  header { position:relative; max-width:480px; margin:0 auto; height:300px; background:url(assets/bg.jpg) center 24%/cover; filter:saturate(1.15); }
+  header::after { content:""; position:absolute; inset:0; background:
+      radial-gradient(ellipse at 50% 120%, var(--bg) 35%, transparent 75%),
+      linear-gradient(180deg, rgba(7,9,15,.15) 0%, rgba(7,9,15,.55) 70%, var(--bg) 100%); }
+  .contrib { position:absolute; z-index:1; top:16px; right:16px; display:grid; grid-template-columns:repeat(14,10px); gap:3px; opacity:.85; }
+  .contrib i { width:10px; height:10px; border-radius:2px; background:rgba(255,255,255,.12); }
+  .wrap { position:relative; z-index:2; max-width:480px; margin:-140px auto 0; padding:0 16px 50px; text-align:center; }
+  .ring { display:inline-block; padding:4px; border-radius:50%; background:conic-gradient(from 200deg,var(--a),var(--b),var(--c),var(--a)); box-shadow:0 0 50px rgba(52,211,153,.35); }
+  .avatar { display:block; width:128px; height:128px; border-radius:50%; object-fit:cover; border:4px solid var(--bg); }
+  h1 { font-size:2.1rem; font-weight:800; letter-spacing:-.03em; margin-top:16px;
+       background:linear-gradient(90deg,#fff 30%,var(--b)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .handle { font-family:"Fira Code",monospace; font-size:.85rem; color:var(--a); }
+  .bio { color:var(--muted); margin:12px auto 0; max-width:420px; font-weight:300; font-size:1.05rem; }
+  main { display:grid; gap:14px; margin-top:34px; text-align:left; }
+  .card { position:relative; display:flex; gap:16px; align-items:center; padding:16px 18px; border-radius:18px;
+          background:linear-gradient(#0d111b,#0d111b) padding-box, linear-gradient(120deg,rgba(255,255,255,.08),rgba(255,255,255,.03)) border-box;
+          border:1px solid transparent; transition:.25s; }
+  .card:hover { background:linear-gradient(#0f1420,#0f1420) padding-box, linear-gradient(120deg,var(--a),var(--b),var(--c)) border-box; box-shadow:0 10px 40px rgba(34,211,238,.15); transform:translateY(-2px); }
+  .card img { width:56px; height:56px; border-radius:14px; flex:none; background:#fff; }
+  .card h3 { font-size:1.08rem; font-weight:500; } .card p { color:var(--muted); font-size:.88rem; font-weight:300; }
+  .stretch { color:inherit; text-decoration:none; } .stretch::after { content:""; position:absolute; inset:0; border-radius:18px; }
+  .badge { margin-left:auto; flex:none; font-family:"Fira Code",monospace; font-size:.7rem; color:var(--a); }
+  .stores { display:none; gap:8px; margin-top:8px; }
+  .chip { position:relative; z-index:1; font-size:.76rem; color:var(--ink); padding:5px 12px; border-radius:99px; background:rgba(255,255,255,.07); text-decoration:none; }
+  .chip:hover { background:var(--a); color:#05130d; }
+  .platform-desktop .stores { display:flex; } .platform-desktop .app .stretch::after, .platform-desktop .app .badge { display:none; }
+  footer { margin-top:36px; text-align:center; font-family:"Fira Code",monospace; font-size:.8rem; }
+  footer a { color:var(--muted); text-decoration:none; } footer a:hover { color:var(--a); }
+</style>
+</head>
+<body>
+<header><div class="contrib" id="contrib"></div></header>
+<div class="wrap">
+  <span class="ring"><img class="avatar" src="assets/me.jpg" alt="Keyvin Duque"></span>
+  <h1>Keyvin Duque</h1>
+  <div class="handle">@keyduq</div>
+  <p class="bio">Desarrollador de software. Hago apps que acompañan tus partidos, tus regalos y tu día a día.</p>
+  <main>
+    <article class="card">
+      <img src="assets/amigo.png" alt="">
+      <div><h3><a class="stretch" href="https://amigosecreto.app">Amigo Secreto</a></h3><p>Organiza tu intercambio de regalos en segundos.</p></div>
+      <span class="badge">web ↗</span>
+    </article>
+    <article class="card app">
+      <img src="assets/ve.png" alt="">
+      <div><h3><a class="stretch" data-ios="https://apps.apple.com/app/id1591430352" data-android="https://play.google.com/store/apps/details?id=com.vcoud.beisbolvenezuela">Béisbol Venezuela</a></h3><p>Resultados, calendario y estadísticas de la LVBP.</p>
+        <div class="stores"><a class="chip" href="https://apps.apple.com/app/id1591430352">App Store</a><a class="chip" href="https://play.google.com/store/apps/details?id=com.vcoud.beisbolvenezuela">Google Play</a></div></div>
+      <span class="badge" data-store-label></span>
+    </article>
+    <article class="card app">
+      <img src="assets/do.png" alt="">
+      <div><h3><a class="stretch" data-ios="https://apps.apple.com/app/id1591972097" data-android="https://play.google.com/store/apps/details?id=com.goldenhammer.beisboldominicana">Béisbol Dominicana</a></h3><p>Toda la pelota invernal de LIDOM en tu bolsillo.</p>
+        <div class="stores"><a class="chip" href="https://apps.apple.com/app/id1591972097">App Store</a><a class="chip" href="https://play.google.com/store/apps/details?id=com.goldenhammer.beisboldominicana">Google Play</a></div></div>
+      <span class="badge" data-store-label></span>
+    </article>
+  </main>
+  <footer><a href="https://github.com/keyduq">github.com/keyduq</a></footer>
+</div>
+<script>
+  // Gráfico decorativo estilo "contribuciones" en la esquina del header
+  (function () {
+    var g = document.getElementById("contrib"), lv = ["rgba(255,255,255,.12)", "#0e4429", "#006d32", "#26a641", "#39d353"];
+    for (var i = 0; i < 70; i++) { var c = document.createElement("i"); c.style.background = lv[Math.floor(Math.random() * Math.random() * 5)]; g.appendChild(c); }
+  })();
+</script>
+<script src="assets/links.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#000">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keyvin Duque · @keyduq</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+
+  :root { --bg:#06110f; --ink:#e7f3f0; --muted:#8aa39d; --accent:#2dd4bf; --card:rgba(255,255,255,.05); --line:rgba(255,255,255,.08); }
+  * { box-sizing:border-box; margin:0; }
+  body { font-family:"Plus Jakarta Sans",system-ui,sans-serif; color:var(--ink); background:var(--bg); min-height:100vh; -webkit-font-smoothing:antialiased; }
+  .page { max-width:480px; margin:0 auto; }
+  header { position:relative; height:250px; background:url(assets/bg.jpg) center 24%/cover; }
+  header::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(6,17,15,0) 0%,rgba(6,17,15,.4) 55%,var(--bg) 100%); }
+  .profile { position:relative; z-index:1; margin-top:-92px; padding:0 20px; text-align:center; }
+  .avatar { width:124px; height:124px; border-radius:50%; object-fit:cover; border:4px solid var(--bg); box-shadow:0 0 0 2px var(--accent), 0 18px 40px rgba(0,0,0,.5); }
+  h1 { font-size:1.8rem; font-weight:800; letter-spacing:-.02em; margin-top:14px; }
+  .handle { font-family:"JetBrains Mono",monospace; font-size:.82rem; color:var(--accent); margin-top:2px; }
+  .bio { color:var(--muted); margin-top:10px; font-size:.95rem; line-height:1.45; }
+  main { margin:26px auto 40px; padding:0 16px; display:grid; gap:12px; }
+  .card { position:relative; display:flex; gap:14px; align-items:center; padding:14px; border-radius:20px; background:var(--card);
+          border:1px solid var(--line); backdrop-filter:blur(14px); transition:transform .2s, border-color .2s; }
+  .card:active, .card:hover { transform:scale(.985); border-color:rgba(45,212,191,.5); }
+  .card img { width:56px; height:56px; border-radius:14px; flex:none; background:#fff; }
+  .card h3 { font-size:1rem; } .card p { color:var(--muted); font-size:.85rem; margin-top:2px; line-height:1.35; }
+  .tag { display:none; }
+  .chip { position:relative; z-index:1; display:inline-flex; align-items:center; gap:6px; font-size:.78rem; font-weight:600;
+          color:#04211d; background:var(--accent); padding:6px 12px; border-radius:99px; text-decoration:none; }
+  .chip svg { width:13px; height:13px; fill:currentColor; }
+  .card::before { content:"›"; order:9; margin-left:auto; color:var(--muted); font-size:1.6rem; line-height:1; }
+  .platform-desktop .app::before { display:none; }
+  footer { text-align:center; padding:0 0 40px; font-size:.85rem; }
+  footer a { color:var(--muted); }
+
+  .stretch { color:inherit; text-decoration:none; } .stretch::after { content:""; position:absolute; inset:0; border-radius:inherit; }
+  .stores { display:none; gap:8px; margin-top:10px; flex-wrap:wrap; }
+  .platform-desktop .stores { display:flex; }
+  .platform-desktop .app .stretch::after { display:none; }
+
+</style>
+</head>
+<body>
+<div class="page">
+<header></header>
+<section class="profile">
+  <img class="avatar" src="assets/me.jpg" alt="Keyvin Duque">
+  <h1>Keyvin Duque</h1>
+  <div class="handle">@keyduq</div>
+  <p class="bio">Desarrollador de software. Construyo apps móviles y web que la gente usa todos los días.</p>
+</section>
+<main>
+  <article class="card">
+    <img src="assets/amigo.png" alt="">
+    <div><h3><a class="stretch" href="https://amigosecreto.app">Amigo Secreto</a></h3><p>Organiza tu intercambio de regalos en segundos.</p></div>
+    <span class="tag">amigosecreto.app</span>
+  </article>
+  <article class="card app">
+    <img src="assets/ve.png" alt="">
+    <div><h3><a class="stretch" data-ios="https://apps.apple.com/app/id1591430352" data-android="https://play.google.com/store/apps/details?id=com.vcoud.beisbolvenezuela">Béisbol Venezuela</a></h3>
+      <p>Resultados, calendario y estadísticas de la LVBP.</p>
+      <div class="stores">
+        <a class="chip" href="https://apps.apple.com/app/id1591430352"><svg viewBox="0 0 22 24"><path d="M16.4 1.4c0 1.1-.4 2.2-1.2 3-.9.9-1.9 1.4-3 1.3 0-1.1.5-2.2 1.3-3 .8-.9 2-1.4 2.9-1.3zM20.5 17.2c-.6 1.3-.8 1.8-1.5 3-1 1.6-2.4 3.5-4.1 3.5-1.5 0-1.9-1-4-1s-2.5 1-4 1C5.2 23.7 3.9 22 2.9 20.4 0 16-.3 11.1 1.4 8.5c1.2-1.8 3.1-2.9 4.9-2.9s2.9 1 4.4 1c1.4 0 2.3-1 4.4-1 1.6 0 3.2.9 4.4 2.3-3.9 2.1-3.3 7.7 1 9.3z"/></svg>App Store</a>
+        <a class="chip" href="https://play.google.com/store/apps/details?id=com.vcoud.beisbolvenezuela"><svg viewBox="0 0 24 24"><path d="M4 2.5l16 9.5-16 9.5z"/></svg>Google Play</a>
+      </div>
+    </div>
+    <span class="tag" data-store-label></span>
+  </article>
+  <article class="card app">
+    <img src="assets/do.png" alt="">
+    <div><h3><a class="stretch" data-ios="https://apps.apple.com/app/id1591972097" data-android="https://play.google.com/store/apps/details?id=com.goldenhammer.beisboldominicana">Béisbol Dominicana</a></h3>
+      <p>Toda la pelota invernal de LIDOM en tu bolsillo.</p>
+      <div class="stores">
+        <a class="chip" href="https://apps.apple.com/app/id1591972097"><svg viewBox="0 0 22 24"><path d="M16.4 1.4c0 1.1-.4 2.2-1.2 3-.9.9-1.9 1.4-3 1.3 0-1.1.5-2.2 1.3-3 .8-.9 2-1.4 2.9-1.3zM20.5 17.2c-.6 1.3-.8 1.8-1.5 3-1 1.6-2.4 3.5-4.1 3.5-1.5 0-1.9-1-4-1s-2.5 1-4 1C5.2 23.7 3.9 22 2.9 20.4 0 16-.3 11.1 1.4 8.5c1.2-1.8 3.1-2.9 4.9-2.9s2.9 1 4.4 1c1.4 0 2.3-1 4.4-1 1.6 0 3.2.9 4.4 2.3-3.9 2.1-3.3 7.7 1 9.3z"/></svg>App Store</a>
+        <a class="chip" href="https://play.google.com/store/apps/details?id=com.goldenhammer.beisboldominicana"><svg viewBox="0 0 24 24"><path d="M4 2.5l16 9.5-16 9.5z"/></svg>Google Play</a>
+      </div>
+    </div>
+    <span class="tag" data-store-label></span>
+  </article>
+</main>
+<footer><a href="https://github.com/keyduq">github.com/keyduq</a></footer>
+</div>
+<script src="assets/links.js"></script>
+</body>
+</html>
