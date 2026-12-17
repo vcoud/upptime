@@ -20,12 +20,12 @@
   .avatar { width:78px; height:78px; border-radius:50%; object-fit:cover; border:3px solid #fff; flex:none; }
   h1 { font-size:1.65rem; line-height:1.05; font-weight:700; letter-spacing:-.03em; }
   .handle { font-size:.82rem; opacity:.8; margin-top:4px; }
-  .bio { grid-column:span 2; font-size:1.05rem; line-height:1.45; }
   .stat { display:flex; flex-direction:column; justify-content:space-between; min-height:120px; }
   .stat b { font-size:2.4rem; letter-spacing:-.03em; } .stat span { color:var(--muted); font-size:.85rem; }
   .gh { background:#ffe27a; color:#111; display:flex; flex-direction:column; justify-content:space-between; min-height:120px; }
-  .gh span { font-size:.8rem; opacity:.7; }
   a.gh.stretch { color:#111; }
+  .gh span { font-size:.85rem; font-weight:500; color:#4a3d00; }
+  .gh b { font-size:1.15rem; color:#111; }
   .app { grid-column:span 2; display:flex; flex-direction:column; gap:12px; }
   .app.wide { flex-direction:column; }
   .app img { width:58px; height:58px; border-radius:15px; background:#fff; }
@@ -48,24 +48,38 @@
   <header class="tile hero">
     <div class="id"><img class="avatar" src="assets/me.jpg" alt="Keyvin Duque"><div><h1>Keyvin Duque</h1><div class="handle">@keyduq</div></div></div>
   </header>
-  <div class="tile bio">Desarrollador de software. Construyo apps móviles y web que la gente usa todos los días. ⚾🎁</div>
-  <div class="tile stat"><b>3</b><span>proyectos en producción</span></div>
+  <div class="tile stat"><b>3</b><span data-i18n="stat">proyectos en producción</span></div>
   <a class="tile gh stretch" href="https://github.com/keyduq"><span>GitHub</span><b>keyduq ↗</b></a>
   <article class="tile app ve storeapp">
-    <img src="assets/ve.png" alt=""><div><h3><a class="stretch" data-ios="https://apps.apple.com/app/id1591430352" data-android="https://play.google.com/store/apps/details?id=com.vcoud.beisbolvenezuela">Béisbol Venezuela</a></h3><p>Resultados, calendario y estadísticas de la LVBP.</p></div>
+    <img src="assets/ve.png" alt=""><div><h3><a class="stretch" data-ios="https://apps.apple.com/app/id1591430352" data-android="https://play.google.com/store/apps/details?id=com.vcoud.beisbolvenezuela">Béisbol Venezuela</a></h3><p data-i18n="ve">Resultados, calendario y estadísticas de la LVBP.</p></div>
     <span class="pill" data-store-label></span>
     <div class="stores"><a class="chip" href="https://apps.apple.com/app/id1591430352">App Store</a><a class="chip" href="https://play.google.com/store/apps/details?id=com.vcoud.beisbolvenezuela">Google Play</a></div>
   </article>
   <article class="tile app do storeapp">
-    <img src="assets/do.png" alt=""><div><h3><a class="stretch" data-ios="https://apps.apple.com/app/id1591972097" data-android="https://play.google.com/store/apps/details?id=com.goldenhammer.beisboldominicana">Béisbol Dominicana</a></h3><p>Toda la pelota invernal de LIDOM en tu bolsillo.</p></div>
+    <img src="assets/do.png" alt=""><div><h3><a class="stretch" data-ios="https://apps.apple.com/app/id1591972097" data-android="https://play.google.com/store/apps/details?id=com.goldenhammer.beisboldominicana">Béisbol Dominicana</a></h3><p data-i18n="do">Toda la pelota invernal de LIDOM en tu bolsillo.</p></div>
     <span class="pill" data-store-label></span>
     <div class="stores"><a class="chip" href="https://apps.apple.com/app/id1591972097">App Store</a><a class="chip" href="https://play.google.com/store/apps/details?id=com.goldenhammer.beisboldominicana">Google Play</a></div>
   </article>
   <article class="tile app amigo wide">
-    <img src="assets/amigo.png" alt=""><div><h3><a class="stretch" href="https://amigosecreto.app">Amigo Secreto</a></h3><p>Organiza tu intercambio de regalos en segundos · amigosecreto.app</p></div>
+    <img src="assets/amigo.png" alt=""><div><h3><a class="stretch" href="https://amigosecreto.app" data-i18n="amigoName">Amigo Secreto</a></h3><p><span data-i18n="amigo">Organiza tu intercambio de regalos en segundos</span> · amigosecreto.app</p></div>
     <span class="arrow">↗</span>
   </article>
 </div>
+<script>
+  // Español o inglés según el idioma del dispositivo
+  (function () {
+    var t = {
+      es: { title:"Keyvin Duque · @keyduq", stat:"proyectos en producción", ve:"Resultados, calendario y estadísticas de la LVBP.",
+            "do":"Toda la pelota invernal de LIDOM en tu bolsillo.", amigoName:"Amigo Secreto", amigo:"Organiza tu intercambio de regalos en segundos" },
+      en: { title:"Keyvin Duque · @keyduq", stat:"projects in production", ve:"Scores, schedule and stats from Venezuela's LVBP.",
+            "do":"All of Dominican winter baseball (LIDOM) in your pocket.", amigoName:"Secret Santa", amigo:"Organize your gift exchange in seconds" }
+    };
+    var lang = ((navigator.languages && navigator.languages[0]) || navigator.language || "es").toLowerCase().indexOf("es") === 0 ? "es" : "en";
+    document.documentElement.lang = lang;
+    document.title = t[lang].title;
+    document.querySelectorAll("[data-i18n]").forEach(function (el) { el.textContent = t[lang][el.dataset.i18n]; });
+  })();
+</script>
 <script src="assets/links.js"></script>
 </body>
 </html>
