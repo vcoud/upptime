@@ -98,19 +98,19 @@
     "url": "https://unainversion.com",
     "icon": "https://icons.duckduckgo.com/ip3/unainversion.com.ico",
     "slug": "unainversion",
-    "status": "down",
+    "status": "up",
     "uptime": "99.38%",
-    "uptimeDay": "99.97%",
-    "uptimeWeek": "100.00%",
-    "uptimeMonth": "100.00%",
-    "uptimeYear": "100.00%",
-    "time": 398,
-    "timeDay": 40,
-    "timeWeek": 249,
-    "timeMonth": 335,
+    "uptimeDay": "87.10%",
+    "uptimeWeek": "98.16%",
+    "uptimeMonth": "99.58%",
+    "uptimeYear": "99.96%",
+    "time": 397,
+    "timeDay": 65,
+    "timeWeek": 230,
+    "timeMonth": 327,
     "timeYear": 383,
     "dailyMinutesDown": {
-      "2026-12-20": 0
+      "2026-12-20": 186
     }
   },
   {
@@ -188,7 +188,7 @@
     "uptimeDay": "100.00%",
     "uptimeWeek": "100.00%",
     "uptimeMonth": "100.00%",
-    "uptimeYear": "30.54%",
+    "uptimeYear": "30.58%",
     "time": 532,
     "timeDay": 364,
     "timeWeek": 316,
